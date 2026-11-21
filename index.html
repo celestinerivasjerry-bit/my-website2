@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MOCHAMMAD ARI MAULANA - Curriculum Vitae</title>
     
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -32,13 +31,10 @@
         }
     </script>
     
-    <!-- Google Fonts & FontAwesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Three.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <style>
@@ -56,7 +52,6 @@
             min-height: 100vh;
         }
 
-        /* Fixed Three.js Fullscreen Canvas Background */
         #webgl-canvas {
             position: fixed;
             top: 0;
@@ -68,47 +63,65 @@
             display: block;
         }
 
-        /* Ultra Futuristic Elegant Gradient Name Title */
         .futuristic-gradient-text {
+            display: inline-block;
             background: linear-gradient(
-                120deg, 
-                #ff2a85 0%, 
-                #9d4edd 25%, 
-                #00f3ff 55%, 
-                #00f5d4 80%,
-                #ff2a85 100%
+                105deg,
+                #00f3ff 0%,
+                #00f3ff 14%,
+                #00f5d4 28%,
+                #38bdf8 46%,
+                #818cf8 64%,
+                #9d4edd 82%,
+                #00f3ff 100%
             );
-            background-size: 250% auto;
+            background-size: 400% auto;
             color: transparent;
             -webkit-background-clip: text;
             background-clip: text;
-            animation: moveGradient 7s ease-in-out infinite alternate;
-            text-shadow: 0 0 25px rgba(0, 243, 255, 0.25), 0 0 50px rgba(157, 78, 221, 0.15);
+            animation: rightToLeftSwipe 13s linear infinite !important;
+            filter: drop-shadow(0 0 22px rgba(0, 243, 255, 0.45)) drop-shadow(0 0 44px rgba(157, 78, 221, 0.3));
             letter-spacing: -0.02em;
         }
 
-        @keyframes moveGradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        @keyframes rightToLeftSwipe {
+            0% {
+                background-position: 0% center;
+                filter: drop-shadow(0 0 22px rgba(0, 243, 255, 0.48)) drop-shadow(0 0 44px rgba(0, 245, 212, 0.28));
+            }
+            25% {
+                background-position: 100% center;
+                filter: drop-shadow(0 0 24px rgba(0, 245, 212, 0.48)) drop-shadow(0 0 46px rgba(56, 189, 248, 0.3));
+            }
+            50% {
+                background-position: 200% center;
+                filter: drop-shadow(0 0 25px rgba(56, 189, 248, 0.5)) drop-shadow(0 0 48px rgba(129, 140, 248, 0.32));
+            }
+            75% {
+                background-position: 300% center;
+                filter: drop-shadow(0 0 25px rgba(157, 78, 221, 0.5)) drop-shadow(0 0 48px rgba(0, 243, 255, 0.3));
+            }
+            100% {
+                background-position: 400% center;
+                filter: drop-shadow(0 0 22px rgba(0, 243, 255, 0.48)) drop-shadow(0 0 44px rgba(0, 245, 212, 0.28));
+            }
         }
 
-        /* Glassmorphism Card Panels */
         .glass-card {
             background: rgba(11, 17, 32, 0.75);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(0, 243, 255, 0.18);
             box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .glass-card:hover {
+            transform: translateY(-4px);
             border-color: rgba(0, 243, 255, 0.45);
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.18), 0 12px 40px 0 rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.18), 0 16px 44px 0 rgba(0, 0, 0, 0.75);
         }
 
-        /* Floating Bottom Dock Navigation */
         .bottom-dock-nav {
             background: rgba(7, 11, 22, 0.88);
             backdrop-filter: blur(24px);
@@ -118,7 +131,8 @@
         }
 
         .dock-tab {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             color: #94a3b8;
         }
 
@@ -127,35 +141,110 @@
             transform: translateY(-2px);
         }
 
-        .dock-tab.active-tab {
-            background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(157, 78, 221, 0.25));
-            border: 1px solid rgba(0, 243, 255, 0.5);
-            color: #ffffff;
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+        .dock-tab:active {
+            transform: scale(0.95);
         }
 
-        /* Tab Content Switching Animations */
+        .dock-tab.active-tab {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.22), rgba(157, 78, 221, 0.28));
+            border: 1px solid rgba(0, 243, 255, 0.55);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
         .tab-content {
             display: none;
             opacity: 0;
-            transform: translateY(15px);
-            transition: opacity 0.4s ease, transform 0.4s ease;
+            transform: translateY(22px) scale(0.985);
+            filter: blur(6px);
         }
 
         .tab-content.active-content {
             display: block;
-            opacity: 1;
-            transform: translateY(0);
+            animation: tabReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Pulsing Glow Badge */
+        .tab-content.leaving-content {
+            display: block;
+            pointer-events: none;
+            animation: tabExit 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+        }
+
+        @keyframes tabReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.985);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes tabExit {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-14px) scale(0.985);
+                filter: blur(4px);
+            }
+        }
+
+        .tab-content.active-content .stagger-item:not(.futuristic-gradient-text) {
+            opacity: 0;
+            animation: itemFloatUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .tab-content.active-content .stagger-item:nth-child(1) { animation-delay: 0.05s; }
+        .tab-content.active-content .stagger-item:nth-child(2) { animation-delay: 0.12s; }
+        .tab-content.active-content .stagger-item:nth-child(3) { animation-delay: 0.19s; }
+        .tab-content.active-content .stagger-item:nth-child(4) { animation-delay: 0.26s; }
+        .tab-content.active-content .stagger-item:nth-child(5) { animation-delay: 0.33s; }
+        .tab-content.active-content .stagger-item:nth-child(6) { animation-delay: 0.40s; }
+
+        @keyframes itemFloatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lang-fade {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .lang-switching {
+            opacity: 0.25;
+            transform: translateY(4px);
+        }
+
+        .skill-chip {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .skill-chip:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 243, 255, 0.6);
+            box-shadow: 0 4px 14px rgba(0, 243, 255, 0.2);
+        }
+
         .glow-badge {
             background: rgba(0, 243, 255, 0.08);
             border: 1px solid rgba(0, 243, 255, 0.35);
             box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -173,57 +262,46 @@
 </head>
 <body class="relative">
 
-    <!-- THREE.JS BACKGROUND CANVAS -->
     <canvas id="webgl-canvas"></canvas>
 
-    <!-- TOP CONTROL BAR: Language Switcher & Audio Control -->
     <header class="fixed top-6 left-0 w-full z-50 px-6 pointer-events-none">
         <div class="max-w-4xl mx-auto flex justify-between items-center">
-            <!-- Audio Equalizer Status -->
-            <div class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card text-xs font-mono text-cyan-300 border border-cyan-500/30">
+            <div class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card text-xs font-mono text-cyan-300 border border-cyan-500/30 select-none">
                 <i id="audio-icon" class="fa-solid fa-compact-disc text-purple-400 text-sm animate-spin" style="animation-duration: 4s;"></i>
                 <span id="audio-status-text">BGM Playing</span>
             </div>
 
-            <!-- Language Toggle Button -->
-            <button onclick="toggleLanguage()" class="pointer-events-auto px-4 py-1.5 rounded-full glass-card hover:border-cyan-400 text-cyan-300 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-2">
-                <i class="fa-solid fa-globe"></i>
+            <button onclick="toggleLanguage()" class="pointer-events-auto px-4 py-1.5 rounded-full glass-card hover:border-cyan-400 text-cyan-300 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-2 cursor-pointer active:scale-95">
+                <i id="lang-globe-icon" class="fa-solid fa-globe transition-transform duration-500"></i>
                 <span id="lang-btn-label">ID | EN</span>
             </button>
         </div>
     </header>
 
-    <!-- MAIN APP CONTAINER -->
-    <main class="relative z-10 max-w-4xl mx-auto px-4 pt-20 pb-32 min-h-screen flex flex-col justify-center">
+    <main id="main-viewport" class="relative z-10 max-w-4xl mx-auto px-4 pt-20 pb-32 min-h-screen flex flex-col justify-center lang-fade">
 
-        <!-- ================= PAGE 1: BERANDA (HOME) ================= -->
         <section id="tab-beranda" class="tab-content active-content space-y-8 my-auto text-center py-6">
-            <!-- Status Badge -->
-            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full glow-badge text-xs font-mono font-bold tracking-widest text-cyan-300 uppercase">
+            <div class="stagger-item inline-flex items-center gap-3 px-5 py-2 rounded-full glow-badge text-xs font-mono font-bold tracking-widest text-cyan-300 uppercase">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#10b981]"></span>
                 <span id="txt-badge">TERBUKA UNTUK PELUANG</span>
             </div>
 
-            <p id="txt-welcome" class="text-slate-400 text-sm md:text-base font-mono tracking-wider">Selamat datang di portofolio</p>
+            <p id="txt-welcome" class="stagger-item text-slate-400 text-sm md:text-base font-mono tracking-wider">Selamat datang di portofolio</p>
 
-            <!-- Multi-Color Animated Glowing Name -->
-            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black font-sans futuristic-gradient-text leading-tight py-2">
+            <h1 class="stagger-item text-4xl sm:text-6xl md:text-7xl font-black font-sans futuristic-gradient-text leading-tight py-2">
                 MOCHAMMAD ARI MAULANA
             </h1>
 
-            <!-- Professional Subtitle -->
-            <p class="text-xl sm:text-2xl font-bold font-mono text-white tracking-wide">
+            <p class="stagger-item text-xl sm:text-2xl font-bold font-mono text-white tracking-wide">
                 IT Generalist <span class="text-cyan-400">&</span> Digital Creative Specialist
             </p>
 
-            <!-- Short Intro -->
-            <p id="txt-home-desc" class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p id="txt-home-desc" class="stagger-item max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed">
                 Menghubungkan solusi teknis IT dan media kreatif digital.
             </p>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
-                <button onclick="switchTab('kontak')" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-bold text-xs font-mono tracking-wider hover:shadow-[0_0_25px_rgba(0,243,255,0.6)] transition-all flex items-center gap-2">
+            <div class="stagger-item flex flex-wrap items-center justify-center gap-4 pt-4">
+                <button onclick="switchTab('kontak')" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-bold text-xs font-mono tracking-wider hover:shadow-[0_0_25px_rgba(0,243,255,0.6)] hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-paper-plane"></i> <span id="btn-contact-label">HUBUNGI SAYA</span>
                 </button>
                 <a href="https://youtube.com/@mocharimaulana" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl glass-card text-white font-bold text-xs font-mono tracking-wider hover:border-cyan-400 transition-all flex items-center gap-2">
@@ -232,10 +310,9 @@
             </div>
         </section>
 
-        <!-- ================= PAGE 2: RINGKASAN (SUMMARY) ================= -->
         <section id="tab-ringkasan" class="tab-content space-y-6 my-auto py-6">
             <div class="glass-card rounded-3xl p-8 sm:p-10 space-y-6">
-                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
                     <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
                         <i class="fa-solid fa-user-gear"></i>
                     </div>
@@ -245,26 +322,26 @@
                     </div>
                 </div>
 
-                <p id="txt-summary-body" class="text-slate-200 leading-relaxed text-sm sm:text-base">
+                <p id="txt-summary-body" class="stagger-item text-slate-200 leading-relaxed text-sm sm:text-base">
                    Profesional teknologi serbaguna dengan fondasi kuat dalam IT, lingkungan pengembangan web, dan produksi kreatif digital. Saya menggabungkan analisis sistem dan logika pemrograman dengan penyuntingan video berdampak tinggi, desain grafis, serta paska-produksi audio menggunakan Adobe After Effects, CapCut, Photoshop, Audacity, dan Canva.
                 </p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex items-center gap-3">
+                <div class="stagger-item grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex items-center gap-3">
                         <i class="fa-solid fa-code text-cyan-400 text-2xl"></i>
                         <div>
                             <h3 class="text-white font-bold text-xs font-mono">System Logic</h3>
                             <p class="text-[11px] text-slate-400">Software Development</p>
                         </div>
                     </div>
-                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex items-center gap-3">
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 hover:border-purple-500/40 transition-all flex items-center gap-3">
                         <i class="fa-solid fa-film text-purple-400 text-2xl"></i>
                         <div>
                             <h3 class="text-white font-bold text-xs font-mono">Video Production</h3>
                             <p class="text-[11px] text-slate-400">Editing & Post-Processing</p>
                         </div>
                     </div>
-                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex items-center gap-3">
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 hover:border-emerald-500/40 transition-all flex items-center gap-3">
                         <i class="fa-solid fa-chart-line text-emerald-400 text-2xl"></i>
                         <div>
                             <h3 class="text-white font-bold text-xs font-mono">Digital Solutions</h3>
@@ -275,9 +352,8 @@
             </div>
         </section>
 
-        <!-- ================= PAGE 3: KEAHLIAN (SKILLS) ================= -->
         <section id="tab-keahlian" class="tab-content space-y-6 my-auto py-6">
-            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
                 <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
                     <i class="fa-solid fa-sliders"></i>
                 </div>
@@ -288,8 +364,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Creative & Multimedia Card -->
-                <div class="glass-card rounded-2xl p-6 space-y-5">
+                <div class="stagger-item glass-card rounded-2xl p-6 space-y-5">
                     <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
                         <h3 class="text-sm font-bold font-mono text-cyan-400 flex items-center gap-2">
                             <i class="fa-solid fa-video"></i> CREATIVE & MULTIMEDIA
@@ -298,28 +373,27 @@
                     </div>
 
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Video Cutting</span>
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Color Grading</span>
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Audio Syncing</span>
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">B-roll Production</span>
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Visual Branding</span>
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Creative Digital Asset Management</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Video Cutting</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Color Grading</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Audio Syncing</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">B-roll Production</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Visual Branding</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Creative Digital Asset Management</span>
                     </div>
 
                     <div class="pt-3 border-t border-slate-800/80">
                         <p class="text-[11px] font-mono text-slate-400 mb-2">EDITING SOFTWARE & TOOLS:</p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Adobe After Effects</span>
-                            <span class="px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Adobe Photoshop</span>
-                            <span class="px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">CapCut</span>
-                            <span class="px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Canva</span>
-                            <span class="px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Audacity</span>
+                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Adobe After Effects</span>
+                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Adobe Photoshop</span>
+                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">CapCut</span>
+                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Canva</span>
+                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Audacity</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Technical & IT Card -->
-                <div class="glass-card rounded-2xl p-6 space-y-5">
+                <div class="stagger-item glass-card rounded-2xl p-6 space-y-5">
                     <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
                         <h3 class="text-sm font-bold font-mono text-cyan-400 flex items-center gap-2">
                             <i class="fa-solid fa-code"></i> TECHNICAL & IT
@@ -328,32 +402,31 @@
                     </div>
 
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Software Engineering</span>
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">System Analysis</span>
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Programming Logic</span>
-                        <span class="px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">IT Support</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Software Engineering</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">System Analysis</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Programming Logic</span>
+                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">IT Support</span>
                     </div>
 
                     <div class="pt-3 border-t border-slate-800/80">
                         <p class="text-[11px] font-mono text-slate-400 mb-2">LANGUAGES & ENVIRONMENT:</p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">HTML</span>
-                            <span class="px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">CSS</span>
-                            <span class="px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">JavaScript</span>
-                            <span class="px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">MySQL</span>
-                            <span class="px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Python</span>
-                            <span class="px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">C++</span>
-                            <span class="px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Android Studio</span>
-                            <span class="px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Visual Studio Code</span>
+                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">HTML</span>
+                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">CSS</span>
+                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">JavaScript</span>
+                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">MySQL</span>
+                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Python</span>
+                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">C++</span>
+                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Android Studio</span>
+                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Visual Studio Code</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= PAGE 4: PENGALAMAN (EXPERIENCE) ================= -->
         <section id="tab-pengalaman" class="tab-content space-y-6 my-auto py-6">
-            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
                 <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
                     <i class="fa-solid fa-briefcase"></i>
                 </div>
@@ -363,8 +436,7 @@
                 </div>
             </div>
 
-            <!-- Content Creator -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="stagger-item glass-card rounded-2xl p-6 sm:p-8 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
                     <div>
                         <h3 class="text-xl font-bold text-white">Content Creator & Video Editor</h3>
@@ -387,8 +459,7 @@
                 </ul>
             </div>
 
-            <!-- IAIN Ponorogo Internship -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="stagger-item glass-card rounded-2xl p-6 sm:p-8 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
                     <div>
                         <h3 class="text-xl font-bold text-white">IT Support & Web Developer</h3>
@@ -415,8 +486,7 @@
                 </ul>
             </div>
 
-            <!-- Blockchain Co-Founder -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="stagger-item glass-card rounded-2xl p-6 sm:p-8 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
                     <div>
                         <h3 class="text-xl font-bold text-white">Blockchain Specialist & Co-Founder</h3>
@@ -444,9 +514,8 @@
             </div>
         </section>
 
-        <!-- ================= PAGE 5: PENDIDIKAN (EDUCATION) ================= -->
         <section id="tab-pendidikan" class="tab-content space-y-6 my-auto py-6">
-            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
                 <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
@@ -457,8 +526,7 @@
             </div>
 
             <div class="space-y-6">
-                <!-- PENS -->
-                <div class="glass-card rounded-2xl p-6 space-y-3">
+                <div class="stagger-item glass-card rounded-2xl p-6 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
                         <div>
                             <h3 class="text-lg font-bold text-white">Politeknik Elektronika Negeri Surabaya (PENS)</h3>
@@ -481,8 +549,7 @@
                     </ul>
                 </div>
 
-                <!-- SMKN 1 Jenangan -->
-                <div class="glass-card rounded-2xl p-6 space-y-3">
+                <div class="stagger-item glass-card rounded-2xl p-6 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
                         <div>
                             <h3 class="text-lg font-bold text-white">SMK Negeri 1 Jenangan Ponorogo</h3>
@@ -503,9 +570,8 @@
             </div>
         </section>
 
-        <!-- ================= PAGE 6: KONTAK (CONTACT) ================= -->
         <section id="tab-kontak" class="tab-content space-y-6 my-auto py-6">
-            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
                 <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
                     <i class="fa-solid fa-paper-plane"></i>
                 </div>
@@ -516,7 +582,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="glass-card p-6 rounded-2xl flex items-center gap-4">
+                <div class="stagger-item glass-card p-6 rounded-2xl flex items-center gap-4">
                     <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl">
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
@@ -526,7 +592,7 @@
                     </div>
                 </div>
 
-                <a href="tel:+6281997354025" class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-cyan-400 transition-all group">
+                <a href="tel:+6281997354025" class="stagger-item glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-cyan-400 transition-all group">
                     <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl group-hover:bg-cyan-400 group-hover:text-black transition-all">
                         <i class="fa-solid fa-phone"></i>
                     </div>
@@ -536,7 +602,7 @@
                     </div>
                 </a>
 
-                <a href="mailto:arimaulana18a@gmail.com" class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-cyan-400 transition-all group">
+                <a href="mailto:arimaulana18a@gmail.com" class="stagger-item glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-cyan-400 transition-all group">
                     <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl group-hover:bg-cyan-400 group-hover:text-black transition-all">
                         <i class="fa-solid fa-envelope"></i>
                     </div>
@@ -546,7 +612,7 @@
                     </div>
                 </a>
 
-                <a href="https://youtube.com/@mocharimaulana" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-red-500 transition-all group">
+                <a href="https://youtube.com/@mocharimaulana" target="_blank" rel="noopener noreferrer" class="stagger-item glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-red-500 transition-all group">
                     <div class="w-12 h-12 rounded-xl bg-red-950/80 border border-red-500/40 flex items-center justify-center text-red-500 text-xl group-hover:bg-red-500 group-hover:text-white transition-all">
                         <i class="fa-brands fa-youtube"></i>
                     </div>
@@ -560,40 +626,38 @@
 
     </main>
 
-    <!-- FLOATING BOTTOM DOCK NAVIGATION -->
     <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-full px-3">
         <div class="bottom-dock-nav rounded-full px-3 py-2 flex items-center gap-1 sm:gap-2 text-xs font-mono">
-            <button onclick="switchTab('beranda')" class="dock-tab active-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2">
+            <button onclick="switchTab('beranda')" class="dock-tab active-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-house"></i>
                 <span id="nav-beranda" class="hidden sm:inline">Beranda</span>
             </button>
-            <button onclick="switchTab('ringkasan')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2">
+            <button onclick="switchTab('ringkasan')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-user"></i>
                 <span id="nav-ringkasan" class="hidden sm:inline">Ringkasan</span>
             </button>
-            <button onclick="switchTab('keahlian')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2">
+            <button onclick="switchTab('keahlian')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-sliders"></i>
                 <span id="nav-keahlian" class="hidden sm:inline">Keahlian</span>
             </button>
-            <button onclick="switchTab('pengalaman')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2">
+            <button onclick="switchTab('pengalaman')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-briefcase"></i>
                 <span id="nav-pengalaman" class="hidden sm:inline">Pengalaman</span>
             </button>
-            <button onclick="switchTab('pendidikan')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2">
+            <button onclick="switchTab('pendidikan')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-graduation-cap"></i>
                 <span id="nav-pendidikan" class="hidden sm:inline">Pendidikan</span>
             </button>
-            <button onclick="switchTab('kontak')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2">
+            <button onclick="switchTab('kontak')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-paper-plane"></i>
                 <span id="nav-kontak" class="hidden sm:inline">Kontak</span>
             </button>
         </div>
     </nav>
 
-    <!-- AUTOMATIC BACKGROUND MUSIC SCRIPT -->
     <script>
         const audioUrl = 'audio.mp3';
-        let bgAudio = new Audio(audioUrl);
+        const bgAudio = new Audio(audioUrl);
         bgAudio.loop = true;
         bgAudio.volume = 0.45;
 
@@ -603,20 +667,26 @@
             if (!audioStarted) {
                 bgAudio.play().then(() => {
                     audioStarted = true;
-                    document.getElementById('audio-status-text').innerText = "BGM Playing";
+                    document.getElementById('audio-status-text').innerText = 'BGM Playing';
                     document.removeEventListener('click', startAudioLoop);
                     document.removeEventListener('touchstart', startAudioLoop);
-                }).catch(e => {
-                    console.log("Autoplay ditahan browser, menunggu interaksi pertama.");
-                });
+                    document.removeEventListener('keydown', startAudioLoop);
+                }).catch(() => {});
             }
         }
 
+        bgAudio.addEventListener('pause', () => {
+            if (audioStarted) {
+                bgAudio.play().catch(() => {});
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', startAudioLoop);
         document.addEventListener('click', startAudioLoop);
         document.addEventListener('touchstart', startAudioLoop);
+        document.addEventListener('keydown', startAudioLoop);
     </script>
 
-    <!-- BILINGUAL TRANSLATION SYSTEM SCRIPT -->
     <script>
         let currentLang = 'ID';
 
@@ -699,60 +769,73 @@
             }
         };
 
+        let globeRotation = 0;
+
         function toggleLanguage() {
-            currentLang = currentLang === 'ID' ? 'EN' : 'ID';
-            document.getElementById('lang-btn-label').innerText = currentLang === 'ID' ? 'ID | EN' : 'EN | ID';
+            const viewport = document.getElementById('main-viewport');
+            const globeIcon = document.getElementById('lang-globe-icon');
 
-            const data = i18n[currentLang];
-            
-            document.getElementById('txt-badge').innerText = data.badge;
-            document.getElementById('txt-welcome').innerText = data.welcome;
-            document.getElementById('txt-home-desc').innerText = data.homeDesc;
-            document.getElementById('btn-contact-label').innerText = data.btnContact;
-            document.getElementById('txt-summary-title').innerText = data.summaryTitle;
-            document.getElementById('txt-summary-sub').innerText = data.summarySub;
-            document.getElementById('txt-summary-body').innerText = data.summaryBody;
-            document.getElementById('txt-skills-title').innerText = data.skillsTitle;
-            document.getElementById('txt-exp-title').innerText = data.expTitle;
-            if(document.getElementById('txt-exp-date')) document.getElementById('txt-exp-date').innerText = data.expDate;
-            if(document.getElementById('txt-exp-b1')) document.getElementById('txt-exp-b1').innerText = data.expB1;
-            if(document.getElementById('txt-exp-b2')) document.getElementById('txt-exp-b2').innerText = data.expB2;
+            globeRotation += 180;
+            globeIcon.style.transform = `rotate(${globeRotation}deg)`;
+            viewport.classList.add('lang-switching');
 
-            if(document.getElementById('txt-iain-sub')) document.getElementById('txt-iain-sub').innerText = data.iainSub;
-            if(document.getElementById('txt-iain-date')) document.getElementById('txt-iain-date').innerText = data.iainDate;
-            if(document.getElementById('txt-iain-b1')) document.getElementById('txt-iain-b1').innerText = data.iainB1;
-            if(document.getElementById('txt-iain-b2')) document.getElementById('txt-iain-b2').innerText = data.iainB2;
-            if(document.getElementById('txt-iain-b3')) document.getElementById('txt-iain-b3').innerText = data.iainB3;
+            setTimeout(() => {
+                currentLang = currentLang === 'ID' ? 'EN' : 'ID';
+                document.getElementById('lang-btn-label').innerText = currentLang === 'ID' ? 'ID | EN' : 'EN | ID';
 
-            if(document.getElementById('txt-bc-b1')) document.getElementById('txt-bc-b1').innerText = data.bcB1;
-            if(document.getElementById('txt-bc-b2')) document.getElementById('txt-bc-b2').innerText = data.bcB2;
-            if(document.getElementById('txt-bc-b3')) document.getElementById('txt-bc-b3').innerText = data.bcB3;
+                const data = i18n[currentLang];
+                
+                document.getElementById('txt-badge').innerText = data.badge;
+                document.getElementById('txt-welcome').innerText = data.welcome;
+                document.getElementById('txt-home-desc').innerText = data.homeDesc;
+                document.getElementById('btn-contact-label').innerText = data.btnContact;
+                document.getElementById('txt-summary-title').innerText = data.summaryTitle;
+                document.getElementById('txt-summary-sub').innerText = data.summarySub;
+                document.getElementById('txt-summary-body').innerText = data.summaryBody;
+                document.getElementById('txt-skills-title').innerText = data.skillsTitle;
+                document.getElementById('txt-exp-title').innerText = data.expTitle;
+                if(document.getElementById('txt-exp-date')) document.getElementById('txt-exp-date').innerText = data.expDate;
+                if(document.getElementById('txt-exp-b1')) document.getElementById('txt-exp-b1').innerText = data.expB1;
+                if(document.getElementById('txt-exp-b2')) document.getElementById('txt-exp-b2').innerText = data.expB2;
 
-            document.getElementById('txt-edu-title').innerText = data.eduTitle;
-            document.getElementById('txt-pens-dept').innerText = data.pensDept;
-            document.getElementById('txt-pens-b1').innerText = data.pensB1;
-            document.getElementById('txt-pens-b2').innerText = data.pensB2;
-            document.getElementById('txt-smk-dept').innerText = data.smkDept;
-            document.getElementById('txt-smk-b1').innerText = data.smkB1;
-            document.getElementById('txt-contact-title').innerText = data.contactTitle;
-            document.getElementById('txt-contact-sub').innerText = data.contactSub;
-            document.getElementById('lbl-loc').innerText = data.lblLoc;
-            document.getElementById('lbl-phone').innerText = data.lblPhone;
+                if(document.getElementById('txt-iain-sub')) document.getElementById('txt-iain-sub').innerText = data.iainSub;
+                if(document.getElementById('txt-iain-date')) document.getElementById('txt-iain-date').innerText = data.iainDate;
+                if(document.getElementById('txt-iain-b1')) document.getElementById('txt-iain-b1').innerText = data.iainB1;
+                if(document.getElementById('txt-iain-b2')) document.getElementById('txt-iain-b2').innerText = data.iainB2;
+                if(document.getElementById('txt-iain-b3')) document.getElementById('txt-iain-b3').innerText = data.iainB3;
 
-            document.getElementById('nav-beranda').innerText = data.navBeranda;
-            document.getElementById('nav-ringkasan').innerText = data.navRingkasan;
-            document.getElementById('nav-keahlian').innerText = data.navKeahlian;
-            document.getElementById('nav-pengalaman').innerText = data.navPengalaman;
-            document.getElementById('nav-pendidikan').innerText = data.navPendidikan;
-            document.getElementById('nav-kontak').innerText = data.navKontak;
+                if(document.getElementById('txt-bc-b1')) document.getElementById('txt-bc-b1').innerText = data.bcB1;
+                if(document.getElementById('txt-bc-b2')) document.getElementById('txt-bc-b2').innerText = data.bcB2;
+                if(document.getElementById('txt-bc-b3')) document.getElementById('txt-bc-b3').innerText = data.bcB3;
+
+                document.getElementById('txt-edu-title').innerText = data.eduTitle;
+                document.getElementById('txt-pens-dept').innerText = data.pensDept;
+                document.getElementById('txt-pens-b1').innerText = data.pensB1;
+                document.getElementById('txt-pens-b2').innerText = data.pensB2;
+                document.getElementById('txt-smk-dept').innerText = data.smkDept;
+                document.getElementById('txt-smk-b1').innerText = data.smkB1;
+                document.getElementById('txt-contact-title').innerText = data.contactTitle;
+                document.getElementById('txt-contact-sub').innerText = data.contactSub;
+                document.getElementById('lbl-loc').innerText = data.lblLoc;
+                document.getElementById('lbl-phone').innerText = data.lblPhone;
+
+                document.getElementById('nav-beranda').innerText = data.navBeranda;
+                document.getElementById('nav-ringkasan').innerText = data.navRingkasan;
+                document.getElementById('nav-keahlian').innerText = data.navKeahlian;
+                document.getElementById('nav-pengalaman').innerText = data.navPengalaman;
+                document.getElementById('nav-pendidikan').innerText = data.navPendidikan;
+                document.getElementById('nav-kontak').innerText = data.navKontak;
+
+                viewport.classList.remove('lang-switching');
+            }, 180);
         }
     </script>
 
-    <!-- THREE.JS CONSTELLATION / PLEXUS SCRIPT -->
     <script>
         let scene, camera, renderer;
         let pointsMesh, linesMesh;
         let particlesData = [];
+        let pulseBoost = 0;
         
         const particleCount = 120;
         const maxConnectDistance = 16;
@@ -843,17 +926,20 @@
             camera.position.y = -targetY;
             camera.lookAt(scene.position);
 
-            pointsMesh.rotation.y += 0.0008;
-            linesMesh.rotation.y += 0.0008;
+            const rotSpeed = 0.0008 + pulseBoost * 0.012;
+            pointsMesh.rotation.y += rotSpeed;
+            linesMesh.rotation.y += rotSpeed;
+            pulseBoost *= 0.92;
 
+            const speedMultiplier = 1 + pulseBoost * 6;
             const posAttr = pointsMesh.geometry.attributes.position;
             const positions = posAttr.array;
             const linePositions = [];
 
             for (let i = 0; i < particleCount; i++) {
-                positions[i * 3] += particlesData[i].velocity.x;
-                positions[i * 3 + 1] += particlesData[i].velocity.y;
-                positions[i * 3 + 2] += particlesData[i].velocity.z;
+                positions[i * 3] += particlesData[i].velocity.x * speedMultiplier;
+                positions[i * 3 + 1] += particlesData[i].velocity.y * speedMultiplier;
+                positions[i * 3 + 2] += particlesData[i].velocity.z * speedMultiplier;
 
                 if (Math.abs(positions[i * 3]) > 70) particlesData[i].velocity.x *= -1;
                 if (Math.abs(positions[i * 3 + 1]) > 70) particlesData[i].velocity.y *= -1;
@@ -883,14 +969,16 @@
             renderer.render(scene, camera);
         }
 
-        function switchTab(tabId) {
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(el => el.classList.remove('active-content'));
+        let isTransitioning = false;
 
+        function switchTab(tabId) {
             const targetContent = document.getElementById(`tab-${tabId}`);
-            if (targetContent) {
-                targetContent.classList.add('active-content');
-            }
+            const currentContent = document.querySelector('.tab-content.active-content');
+
+            if (!targetContent || targetContent === currentContent || isTransitioning) return;
+
+            isTransitioning = true;
+            pulseBoost = 1;
 
             const tabs = document.querySelectorAll('.dock-tab');
             tabs.forEach(tab => {
@@ -899,6 +987,20 @@
                     tab.classList.add('active-tab');
                 }
             });
+
+            if (currentContent) {
+                currentContent.classList.remove('active-content');
+                currentContent.classList.add('leaving-content');
+
+                setTimeout(() => {
+                    currentContent.classList.remove('leaving-content');
+                    targetContent.classList.add('active-content');
+                    isTransitioning = false;
+                }, 220);
+            } else {
+                targetContent.classList.add('active-content');
+                isTransitioning = false;
+            }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
