@@ -3,1012 +3,437 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOCHAMMAD ARI MAULANA - Curriculum Vitae</title>
-    
+    <title>CV - MOCHAMMAD ARI MAULANA</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    colors: {
-                        cyber: {
-                            bg: '#050811',
-                            card: 'rgba(11, 17, 32, 0.75)',
-                            border: 'rgba(0, 243, 255, 0.2)',
-                            cyan: '#00f3ff',
-                            purple: '#9d4edd',
-                            pink: '#ff2a85',
-                            teal: '#00f5d4'
-                        }
-                    },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['Fira Code', 'Space Mono', 'monospace']
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
                     }
                 }
             }
         }
     </script>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: #050811;
-            color: #f1f5f9;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-
-        #webgl-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-            display: block;
-        }
-
-        .futuristic-gradient-text {
-            display: inline-block;
-            background: linear-gradient(
-                105deg,
-                #00f3ff 0%,
-                #00f3ff 14%,
-                #00f5d4 28%,
-                #38bdf8 46%,
-                #818cf8 64%,
-                #9d4edd 82%,
-                #00f3ff 100%
-            );
-            background-size: 400% auto;
-            color: transparent;
-            -webkit-background-clip: text;
-            background-clip: text;
-            animation: rightToLeftSwipe 13s linear infinite !important;
-            filter: drop-shadow(0 0 22px rgba(0, 243, 255, 0.45)) drop-shadow(0 0 44px rgba(157, 78, 221, 0.3));
-            letter-spacing: -0.02em;
-        }
-
-        @keyframes rightToLeftSwipe {
-            0% {
-                background-position: 0% center;
-                filter: drop-shadow(0 0 22px rgba(0, 243, 255, 0.48)) drop-shadow(0 0 44px rgba(0, 245, 212, 0.28));
-            }
-            25% {
-                background-position: 100% center;
-                filter: drop-shadow(0 0 24px rgba(0, 245, 212, 0.48)) drop-shadow(0 0 46px rgba(56, 189, 248, 0.3));
-            }
-            50% {
-                background-position: 200% center;
-                filter: drop-shadow(0 0 25px rgba(56, 189, 248, 0.5)) drop-shadow(0 0 48px rgba(129, 140, 248, 0.32));
-            }
-            75% {
-                background-position: 300% center;
-                filter: drop-shadow(0 0 25px rgba(157, 78, 221, 0.5)) drop-shadow(0 0 48px rgba(0, 243, 255, 0.3));
-            }
-            100% {
-                background-position: 400% center;
-                filter: drop-shadow(0 0 22px rgba(0, 243, 255, 0.48)) drop-shadow(0 0 44px rgba(0, 245, 212, 0.28));
-            }
-        }
-
-        .glass-card {
-            background: rgba(11, 17, 32, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(0, 243, 255, 0.18);
-            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(0, 243, 255, 0.45);
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.18), 0 16px 44px 0 rgba(0, 0, 0, 0.75);
-        }
-
-        .bottom-dock-nav {
-            background: rgba(7, 11, 22, 0.88);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(0, 243, 255, 0.25);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 243, 255, 0.15);
-        }
-
-        .dock-tab {
-            position: relative;
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            color: #94a3b8;
-        }
-
-        .dock-tab:hover {
-            color: #00f3ff;
-            transform: translateY(-2px);
-        }
-
-        .dock-tab:active {
-            transform: scale(0.95);
-        }
-
-        .dock-tab.active-tab {
-            background: linear-gradient(135deg, rgba(0, 243, 255, 0.22), rgba(157, 78, 221, 0.28));
-            border: 1px solid rgba(0, 243, 255, 0.55);
-            color: #ffffff;
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
-            transform: translateY(-2px);
-        }
-
-        .tab-content {
-            display: none;
-            opacity: 0;
-            transform: translateY(22px) scale(0.985);
-            filter: blur(6px);
-        }
-
-        .tab-content.active-content {
-            display: block;
-            animation: tabReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .tab-content.leaving-content {
-            display: block;
-            pointer-events: none;
-            animation: tabExit 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
-        }
-
-        @keyframes tabReveal {
-            0% {
-                opacity: 0;
-                transform: translateY(22px) scale(0.985);
-                filter: blur(6px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
-            }
-        }
-
-        @keyframes tabExit {
-            0% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-14px) scale(0.985);
-                filter: blur(4px);
-            }
-        }
-
-        .tab-content.active-content .stagger-item:not(.futuristic-gradient-text) {
-            opacity: 0;
-            animation: itemFloatUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .tab-content.active-content .stagger-item:nth-child(1) { animation-delay: 0.05s; }
-        .tab-content.active-content .stagger-item:nth-child(2) { animation-delay: 0.12s; }
-        .tab-content.active-content .stagger-item:nth-child(3) { animation-delay: 0.19s; }
-        .tab-content.active-content .stagger-item:nth-child(4) { animation-delay: 0.26s; }
-        .tab-content.active-content .stagger-item:nth-child(5) { animation-delay: 0.33s; }
-        .tab-content.active-content .stagger-item:nth-child(6) { animation-delay: 0.40s; }
-
-        @keyframes itemFloatUp {
-            0% {
-                opacity: 0;
-                transform: translateY(16px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .lang-fade {
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .lang-switching {
-            opacity: 0.25;
-            transform: translateY(4px);
-        }
-
-        .skill-chip {
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .skill-chip:hover {
-            transform: translateY(-2px);
-            border-color: rgba(0, 243, 255, 0.6);
-            box-shadow: 0 4px 14px rgba(0, 243, 255, 0.2);
-        }
-
-        .glow-badge {
-            background: rgba(0, 243, 255, 0.08);
-            border: 1px solid rgba(0, 243, 255, 0.35);
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #050811;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #00f3ff;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="relative">
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-    <canvas id="webgl-canvas"></canvas>
+    <!-- Top Bar Navigasi CV (Floating Pill Glassmorphism) -->
+    <header class="no-print sticky top-3 z-40 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto h-14 px-4 sm:px-5 rounded-2xl bg-[#0a101f]/80 backdrop-blur-xl border border-white/10 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.85)] flex items-center justify-between gap-3">
+            <!-- Brand / Identitas Singkat -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-60"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+                </span>
+                <div class="flex items-baseline gap-2 font-mono">
+                    <span class="text-[11px] font-bold tracking-[0.2em] text-amber-400">CV</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-xs sm:text-sm font-bold tracking-wide text-white group-hover:text-sky-300 transition">
+                        M. ARI MAULANA
+                    </span>
+                </div>
+            </a>
 
-    <header class="fixed top-6 left-0 w-full z-50 px-6 pointer-events-none">
-        <div class="max-w-4xl mx-auto flex justify-between items-center">
-            <div class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card text-xs font-mono text-cyan-300 border border-cyan-500/30 select-none">
-                <i id="audio-icon" class="fa-solid fa-compact-disc text-purple-400 text-sm animate-spin" style="animation-duration: 4s;"></i>
-                <span id="audio-status-text">BGM Playing</span>
+            <!-- Anchor Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-950/60 border border-white/5 text-xs font-medium text-slate-400">
+                <a href="#ringkasan" class="nav-pill px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition" id="nav-summary">Ringkasan</a>
+                <a href="#pengalaman" class="nav-pill px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition" id="nav-exp">Pengalaman</a>
+                <a href="#keahlian" class="nav-pill px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition" id="nav-skills">Keahlian</a>
+                <a href="#pendidikan" class="nav-pill px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition" id="nav-edu">Pendidikan</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="window.print()" class="h-9 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-amber-400/40 text-slate-200 text-xs font-mono font-semibold flex items-center gap-2 transition active:scale-95 cursor-pointer" title="Print / Save as PDF">
+                    <i class="fa-solid fa-file-arrow-down text-amber-400"></i>
+                    <span class="hidden sm:inline">PDF</span>
+                </button>
+                <button onclick="toggleLanguage()" class="h-9 px-3.5 rounded-xl bg-gradient-to-r from-sky-500/15 to-blue-600/15 hover:from-sky-500/25 hover:to-blue-600/25 border border-sky-400/35 text-sky-200 text-xs font-mono font-bold flex items-center gap-2 transition active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-language text-sky-400 text-sm"></i>
+                    <span id="lang-label">ID | EN</span>
+                </button>
             </div>
-
-            <button onclick="toggleLanguage()" class="pointer-events-auto px-4 py-1.5 rounded-full glass-card hover:border-cyan-400 text-cyan-300 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-2 cursor-pointer active:scale-95">
-                <i id="lang-globe-icon" class="fa-solid fa-globe transition-transform duration-500"></i>
-                <span id="lang-btn-label">ID | EN</span>
-            </button>
         </div>
     </header>
 
-    <main id="main-viewport" class="relative z-10 max-w-4xl mx-auto px-4 pt-20 pb-32 min-h-screen flex flex-col justify-center lang-fade">
+    <!-- Main Container: Split Editorial CV + Realistic ID Card -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 lg:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-        <section id="tab-beranda" class="tab-content active-content space-y-8 my-auto text-center py-6">
-            <div class="stagger-item inline-flex items-center gap-3 px-5 py-2 rounded-full glow-badge text-xs font-mono font-bold tracking-widest text-cyan-300 uppercase">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#10b981]"></span>
-                <span id="txt-badge">TERBUKA UNTUK PELUANG</span>
-            </div>
+            <!-- ==========================================
+                 KOLOM KIRI: REALISTIC LANYARD ID CARD (STICKY)
+                 ========================================== -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col items-center">
+                <div class="lanyard-stage">
+                    <!-- Tali Lanyard Anyaman + Pengait Logam (SVG Realistis) -->
+                    <svg id="lanyard-rig" viewBox="0 0 200 105">
+                        <defs>
+                            <pattern id="wovenStrap" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                <rect width="6" height="6" fill="#0f172a"/>
+                                <line x1="0" y1="0" x2="0" y2="6" stroke="#1e293b" stroke-width="2.5"/>
+                                <line x1="3" y1="0" x2="3" y2="6" stroke="#0284c7" stroke-width="1" stroke-opacity="0.45"/>
+                            </pattern>
+                            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f8fafc"/>
+                                <stop offset="45%" stop-color="#94a3b8"/>
+                                <stop offset="75%" stop-color="#475569"/>
+                                <stop offset="100%" stop-color="#e2e8f0"/>
+                            </linearGradient>
+                        </defs>
 
-            <p id="txt-welcome" class="stagger-item text-slate-400 text-sm md:text-base font-mono tracking-wider">Selamat datang di portofolio</p>
+                        <path id="strap-left" d="M 88 -10 L 94 56" stroke="url(#wovenStrap)" stroke-width="11" stroke-linecap="round" fill="none"/>
+                        <path id="strap-right" d="M 112 -10 L 106 56" stroke="url(#wovenStrap)" stroke-width="11" stroke-linecap="round" fill="none"/>
+                        <path id="strap-left-edge" d="M 88 -10 L 94 56" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="11" stroke-dasharray="2 3" fill="none"/>
+                        <path id="strap-right-edge" d="M 112 -10 L 106 56" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="11" stroke-dasharray="2 3" fill="none"/>
 
-            <h1 class="stagger-item text-4xl sm:text-6xl md:text-7xl font-black font-sans futuristic-gradient-text leading-tight py-2">
-                MOCHAMMAD ARI MAULANA
-            </h1>
+                        <g id="metal-clasp" transform="translate(100, 62)">
+                            <rect x="-11" y="-12" width="22" height="9" rx="2" fill="url(#metalGrad)" stroke="#334155" stroke-width="0.8"/>
+                            <circle cx="0" cy="1" r="4.5" fill="none" stroke="url(#metalGrad)" stroke-width="2.2"/>
+                            <rect x="-3" y="4" width="6" height="14" rx="3" fill="url(#metalGrad)" stroke="#1e293b" stroke-width="0.8"/>
+                        </g>
+                    </svg>
 
-            <p class="stagger-item text-xl sm:text-2xl font-bold font-mono text-white tracking-wide">
-                IT Generalist <span class="text-cyan-400">&</span> Digital Creative Specialist
-            </p>
+                    <!-- KARTU ID FISIK PVC -->
+                    <div id="real-id-card">
+                        <div class="pvc-texture"></div>
+                        <div class="pvc-specular-sheen"></div>
 
-            <p id="txt-home-desc" class="stagger-item max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed">
-                Menghubungkan solusi teknis IT dan media kreatif digital.
-            </p>
+                        <!-- Bagian Atas Kartu -->
+                        <div class="relative z-10 px-5 pt-3.5 pb-3 bg-gradient-to-r from-sky-950/70 via-slate-900/90 to-slate-950 border-b border-white/10">
+                            <div class="w-12 h-2.5 mx-auto mb-3 rounded-full bg-[#050811] border border-white/20 shadow-[inset_0_2px_4px_rgba(0,0,0,0.95)]"></div>
 
-            <div class="stagger-item flex flex-wrap items-center justify-center gap-4 pt-4">
-                <button onclick="switchTab('kontak')" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-bold text-xs font-mono tracking-wider hover:shadow-[0_0_25px_rgba(0,243,255,0.6)] hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-paper-plane"></i> <span id="btn-contact-label">HUBUNGI SAYA</span>
-                </button>
-                <a href="https://youtube.com/@mocharimaulana" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl glass-card text-white font-bold text-xs font-mono tracking-wider hover:border-cyan-400 transition-all flex items-center gap-2">
-                    <i class="fa-brands fa-youtube text-red-500 text-base"></i> YOUTUBE CHANNEL
-                </a>
-            </div>
-        </section>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-[9px] font-mono tracking-[0.2em] text-sky-400 font-bold">RNDR STUDIO</p>
+                                    <p class="text-[8px] font-mono text-slate-400 tracking-wider">CREATIVE & IT PASS</p>
+                                </div>
+                                <div class="w-7 h-7 rounded-full holo-seal p-[1.5px] shadow-md flex items-center justify-center" title="Verified Credential">
+                                    <div class="w-full h-full rounded-full bg-slate-950/80 flex items-center justify-center text-[8px] font-mono font-bold text-white">
+                                        ID
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-        <section id="tab-ringkasan" class="tab-content space-y-6 my-auto py-6">
-            <div class="glass-card rounded-3xl p-8 sm:p-10 space-y-6">
-                <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
-                        <i class="fa-solid fa-user-gear"></i>
-                    </div>
-                    <div>
-                        <h2 id="txt-summary-title" class="text-2xl font-bold font-mono text-white tracking-wide">RINGKASAN PROFESIONAL</h2>
-                        <p id="txt-summary-sub" class="text-xs font-mono text-slate-400">Ringkasan Profil & Kompetensi</p>
+                        <!-- Bagian Foto & Identitas Utama -->
+                        <div class="relative z-10 p-5 space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="relative w-20 h-24 rounded-xl bg-gradient-to-b from-slate-800 to-slate-950 border border-white/15 overflow-hidden shrink-0 shadow-inner flex flex-col items-center justify-center">
+                                    <div class="w-10 h-10 rounded-full bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-300 font-bold text-sm font-mono mb-1">
+                                        MAM
+                                    </div>
+                                    <span class="text-[8px] font-mono text-slate-400 tracking-widest">PHOTO ID</span>
+                                    <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-sky-400 to-amber-400"></div>
+                                </div>
+
+                                <div class="min-w-0 space-y-1">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-[9px] font-mono font-semibold text-emerald-300">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        <span id="card-avail">AVAILABLE</span>
+                                    </span>
+                                    <h2 class="text-sm font-extrabold text-white leading-tight tracking-tight">
+                                        MOCHAMMAD ARI MAULANA
+                                    </h2>
+                                    <p class="text-[11px] font-mono text-sky-300 leading-snug">
+                                        IT Generalist & Creative
+                                    </p>
+                                    <p class="text-[10px] text-slate-400 flex items-center gap-1 pt-0.5">
+                                        <i class="fa-solid fa-location-dot text-slate-500 text-[9px]"></i> Gresik, Indonesia
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Metadata Strip -->
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[10px] font-mono">
+                                <div>
+                                    <p class="text-[8px] text-slate-500 uppercase">ID NUMBER</p>
+                                    <p class="text-slate-200 font-semibold">RNDR-1999-07</p>
+                                </div>
+                                <div>
+                                    <p class="text-[8px] text-slate-500 uppercase">EXPERIENCE</p>
+                                    <p id="card-exp-years" class="text-slate-200 font-semibold">7+ Tahun Digital</p>
+                                </div>
+                            </div>
+
+                            <!-- Area Tanda Tangan & Barcode -->
+                            <div class="pt-2.5 border-t border-white/10 flex items-end justify-between gap-3">
+                                <div>
+                                    <p class="text-[8px] font-mono text-slate-500 mb-0.5">AUTHORIZED SIGNATURE</p>
+                                    <svg class="w-24 h-6 text-sky-300/80" viewBox="0 0 120 30" fill="none">
+                                        <path d="M8 22 C 16 6, 22 6, 24 20 C 26 10, 34 8, 38 19 C 44 12, 54 14, 62 17 C 72 19, 88 14, 110 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+
+                                <div class="flex flex-col items-end">
+                                    <div class="flex items-stretch gap-[1.5px] h-6 opacity-80">
+                                        <span class="w-[2px] bg-slate-200"></span>
+                                        <span class="w-[1px] bg-slate-400"></span>
+                                        <span class="w-[3px] bg-slate-200"></span>
+                                        <span class="w-[1px] bg-slate-400"></span>
+                                        <span class="w-[2px] bg-slate-200"></span>
+                                        <span class="w-[2px] bg-slate-400"></span>
+                                        <span class="w-[1px] bg-slate-200"></span>
+                                        <span class="w-[3px] bg-slate-200"></span>
+                                        <span class="w-[1px] bg-slate-400"></span>
+                                        <span class="w-[2px] bg-slate-200"></span>
+                                    </div>
+                                    <span class="text-[7px] font-mono text-slate-500 tracking-widest mt-0.5">VERIFIED-2026</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="h-1.5 w-full bg-gradient-to-r from-sky-500 via-blue-600 to-amber-400"></div>
                     </div>
                 </div>
 
-                <p id="txt-summary-body" class="stagger-item text-slate-200 leading-relaxed text-sm sm:text-base">
-                   Profesional teknologi serbaguna dengan fondasi kuat dalam IT, lingkungan pengembangan web, dan produksi kreatif digital. Saya menggabungkan analisis sistem dan logika pemrograman dengan penyuntingan video berdampak tinggi, desain grafis, serta paska-produksi audio menggunakan Adobe After Effects, CapCut, Photoshop, Audacity, dan Canva.
-                </p>
+                <!-- Quick Contact & Portfolio Links di Bawah Kartu -->
+                <div class="no-print w-full max-w-[330px] mt-5 grid grid-cols-2 gap-2.5 text-xs font-mono">
+                    <a href="http://mocharimaulana01.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold flex items-center justify-center gap-2 transition shadow-lg shadow-sky-500/20">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span id="btn-web">Portfolio</span>
+                    </a>
+                    <a href="mailto:arimaulana18a@gmail.com" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-semibold flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-envelope text-sky-400"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+            </aside>
 
-                <div class="stagger-item grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex items-center gap-3">
-                        <i class="fa-solid fa-code text-cyan-400 text-2xl"></i>
-                        <div>
-                            <h3 class="text-white font-bold text-xs font-mono">System Logic</h3>
-                            <p class="text-[11px] text-slate-400">Software Development</p>
+            <!-- ==========================================
+                 KOLOM KANAN: ISI DOKUMEN CV MODERN
+                 ========================================== -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- Header Identitas CV & Kontak Cepat -->
+                <section class="cv-section-card rounded-2xl p-6 sm:p-8 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-800/90 pb-5">
+                        <div class="space-y-1.5">
+                            <p id="cv-kicker" class="text-xs font-mono font-semibold tracking-widest text-sky-400 uppercase">CURRICULUM VITAE</p>
+                            <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                                MOCHAMMAD ARI MAULANA
+                            </h1>
+                            <p class="text-sm sm:text-base font-medium text-slate-300">
+                                IT Generalist &bull; Web Developer &bull; Video Editor & Digital Creative
+                            </p>
                         </div>
                     </div>
-                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 hover:border-purple-500/40 transition-all flex items-center gap-3">
-                        <i class="fa-solid fa-film text-purple-400 text-2xl"></i>
-                        <div>
-                            <h3 class="text-white font-bold text-xs font-mono">Video Production</h3>
-                            <p class="text-[11px] text-slate-400">Editing & Post-Processing</p>
+
+                    <!-- Baris Informasi Kontak Ringkas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-slate-300">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-sky-400 w-4 text-center"></i>
+                            <span>Gresik, Jawa Timur, Indonesia</span>
+                        </div>
+                        <a href="tel:+6281997354025" class="flex items-center gap-2.5 hover:text-sky-300 transition">
+                            <i class="fa-solid fa-phone text-sky-400 w-4 text-center"></i>
+                            <span>+62 819-9735-4025</span>
+                        </a>
+                        <a href="mailto:arimaulana18a@gmail.com" class="flex items-center gap-2.5 hover:text-sky-300 transition">
+                            <i class="fa-solid fa-envelope text-sky-400 w-4 text-center"></i>
+                            <span>arimaulana18a@gmail.com</span>
+                        </a>
+                        <a href="http://mocharimaulana01.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-sky-300 transition">
+                            <i class="fa-solid fa-globe text-sky-400 w-4 text-center"></i>
+                            <span>mocharimaulana01.vercel.app</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 1. RINGKASAN PROFESIONAL -->
+                <section id="ringkasan" class="cv-section-card rounded-2xl p-6 sm:p-8 space-y-3 scroll-mt-24">
+                    <h2 id="sec-summary-title" class="text-sm font-mono font-bold tracking-wider text-sky-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-user-tie"></i> Ringkasan Profesional
+                    </h2>
+                    <p id="sec-summary-body" class="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+                        Profesional teknologi serbaguna dengan fondasi kuat di bidang IT Support, pengembangan web, dan produksi media kreatif digital. Menggabungkan analisis sistem dan logika pemrograman dengan penyuntingan video berdampak tinggi, desain grafis, serta pascaproduksi audio menggunakan Adobe After Effects, CapCut, Photoshop, Audacity, dan Canva.
+                    </p>
+                </section>
+
+                <!-- 2. PENGALAMAN KERJA & PROYEK -->
+                <section id="pengalaman" class="cv-section-card rounded-2xl p-6 sm:p-8 space-y-6 scroll-mt-24">
+                    <h2 id="sec-exp-title" class="text-sm font-mono font-bold tracking-wider text-sky-400 uppercase flex items-center gap-2 border-b border-slate-800/90 pb-3">
+                        <i class="fa-solid fa-briefcase"></i> Pengalaman Kerja & Proyek
+                    </h2>
+
+                    <div class="space-y-7">
+                        <!-- Item 1: RNDR Studio Agency -->
+                        <div class="timeline-item current-role space-y-2.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white">Founder (2 Core)</h3>
+                                    <p class="text-xs font-mono text-amber-300 font-semibold">RNDR Studio Agency</p>
+                                </div>
+                                <span id="exp-rndr-date" class="text-xs font-mono px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 w-max">
+                                    Nov 2026 - Saat ini
+                                </span>
+                            </div>
+                            <p id="exp-rndr-intro" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Bertanggung jawab menangani layanan agensi kreatif dan pengembangan digital secara menyeluruh, antara lain:
+                            </p>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc pl-4 leading-relaxed">
+                                <li id="exp-rndr-b1"><strong class="text-white">Video Editing & Motion Graphics:</strong> Menyunting video promosi, konten edukasi, dan animasi 2D menggunakan After Effects, CapCut, dan Photoshop.</li>
+                                <li id="exp-rndr-b2"><strong class="text-white">Desain & Branding:</strong> Membuat materi visual promosi, banner, dan aset media sosial dengan Canva dan Photoshop.</li>
+                                <li id="exp-rndr-b3"><strong class="text-white">Web & Aplikasi:</strong> Merancang dan membangun website profil usaha maupun landing page responsif untuk klien UMKM.</li>
+                                <li id="exp-rndr-b4"><strong class="text-white">Manajemen Proyek Klien:</strong> Menangani konsultasi kebutuhan klien, pengerjaan revisi cepat, dan memastikan kualitas hasil akhir sesuai standar.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Item 2: 4A Company -->
+                        <div class="timeline-item space-y-2.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white">Founder (4 Core)</h3>
+                                    <p class="text-xs font-mono text-sky-400 font-semibold">4A Company</p>
+                                </div>
+                                <span id="exp-4a-date" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300 w-max">
+                                    Jul 2021 - Feb 2024 (2 tahun 8 bulan)
+                                </span>
+                            </div>
+                            <p id="exp-4a-intro" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Bekerja sama dalam tim untuk menangani operasional teknis Web3, pengujian jaringan blockchain, dan dukungan IT:
+                            </p>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc pl-4 leading-relaxed">
+                                <li id="exp-4a-b1">Menjalankan uji coba jaringan blockchain (Testnet & Mainnet) serta pemeliharaan node kripto secara berkala bersama tim.</li>
+                                <li id="exp-4a-b2">Melakukan riset teknis ekosistem Web3, validasi transaksi jaringan, dan pengelolaan aset kripto/NFT.</li>
+                                <li id="exp-4a-b3">Memberikan dukungan IT Support harian, meliputi pemeliharaan perangkat komputer, kestabilan koneksi jaringan, dan penyelesaian kendala teknis tim.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Item 3: RITECH07 -->
+                        <div class="timeline-item space-y-2.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white">YouTube Content Creator</h3>
+                                    <p class="text-xs font-mono text-sky-400 font-semibold">RITECH07</p>
+                                </div>
+                                <span id="exp-ritech-date" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300 w-max">
+                                    Feb 2015 - Mar 2022 (7 tahun 2 bulan)
+                                </span>
+                            </div>
+                            <p id="exp-ritech-intro" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Mengelola dan mengembangkan channel YouTube RITECH07 secara mandiri dengan fokus pada konten edukasi ringan, fakta unik, dan kompilasi informasi menarik (infotainment bergaya On The Spot):
+                            </p>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc pl-4 leading-relaxed">
+                                <li id="exp-ritech-b1">Melakukan riset topik tren, penulisan naskah (scriptwriting), dan penyusunan narasi informasi yang menarik serta mudah dipahami audiens luas.</li>
+                                <li id="exp-ritech-b2">Memproduksi materi audio dan visual secara menyeluruh, mulai dari proses rekaman suara (voice-over), pengumpulan aset video pendukung, hingga penyuntingan video (editing) dan pembuatan thumbnail yang menarik klik.</li>
+                                <li id="exp-ritech-b3">Mengoptimasi performa video menggunakan strategi SEO YouTube (riset judul, tagar, dan deskripsi) untuk meningkatkan jumlah tayangan (views) dan retensi penonton.</li>
+                                <li id="exp-ritech-b4">Menganalisis performa konten melalui YouTube Studio untuk menentukan arah ide video berikutnya secara konsisten.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Item 4: IAIN Ponorogo -->
+                        <div class="timeline-item space-y-2.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <div>
+                                    <h3 id="exp-iain-role" class="text-base sm:text-lg font-bold text-white">IT Support / Editor Video</h3>
+                                    <p class="text-xs font-mono text-sky-400 font-semibold">Institut Agama Islam Negeri Ponorogo</p>
+                                </div>
+                                <span id="exp-iain-date" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300 w-max">
+                                    Jan 2019 - Mar 2019 (3 bulan)
+                                </span>
+                            </div>
+                            <p id="exp-iain-intro" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Menjalankan program Praktik Kerja Lapangan (PKL) di unit IT dan pengembangan web institusi dengan tanggung jawab utama:
+                            </p>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc pl-4 leading-relaxed">
+                                <li id="exp-iain-b1">Merancang dan membangun aplikasi sistem persuratan berbasis web untuk mempermudah administrasi dokumen internal kampus.</li>
+                                <li id="exp-iain-b2">Melakukan pembaruan dan pengelolaan website resmi institusi, termasuk penambahan tab navigasi dan halaman informasi baru.</li>
+                                <li id="exp-iain-b3">Menangani troubleshooting teknis perangkat keras komputer/laptop, instalasi sistem operasi, serta pemeliharaan perangkat printer kantor.</li>
+                                <li id="exp-iain-b4">Melakukan pengecekan dan perbaikan konektivitas jaringan lokal serta Wi-Fi di lingkungan kerja kampus.</li>
+                            </ul>
                         </div>
                     </div>
-                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 hover:border-emerald-500/40 transition-all flex items-center gap-3">
-                        <i class="fa-solid fa-chart-line text-emerald-400 text-2xl"></i>
-                        <div>
-                            <h3 class="text-white font-bold text-xs font-mono">Digital Solutions</h3>
-                            <p class="text-[11px] text-slate-400">Workflow Optimization</p>
+                </section>
+
+                <!-- 3. KEAHLIAN & PERANGKAT LUNAK -->
+                <section id="keahlian" class="cv-section-card rounded-2xl p-6 sm:p-8 space-y-5 scroll-mt-24">
+                    <h2 id="sec-skills-title" class="text-sm font-mono font-bold tracking-wider text-sky-400 uppercase flex items-center gap-2 border-b border-slate-800/90 pb-3">
+                        <i class="fa-solid fa-layer-group"></i> Keahlian & Teknologi
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-film text-amber-400"></i> Creative & Multimedia
+                            </h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">Adobe After Effects</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">Adobe Photoshop</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">CapCut</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">Audacity</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">Canva</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">2D Motion Graphics</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">Color Grading & Audio Sync</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-code text-sky-400"></i> Technical & Web Development
+                            </h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">HTML / CSS / JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">Python & C++</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">IT Support & Networking</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">System Analysis</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs text-slate-200">Web3 / Node Ops</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
+                </section>
 
-        <section id="tab-keahlian" class="tab-content space-y-6 my-auto py-6">
-            <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
-                <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
-                    <i class="fa-solid fa-sliders"></i>
-                </div>
-                <div>
-                    <h2 id="txt-skills-title" class="text-2xl font-bold font-mono text-white tracking-wide">KEAHLIAN & TEKNOLOGI</h2>
-                    <p class="text-xs font-mono text-slate-400">Creative & Technical Skillsets</p>
-                </div>
-            </div>
+                <!-- 4. RIWAYAT PENDIDIKAN -->
+                <section id="pendidikan" class="cv-section-card rounded-2xl p-6 sm:p-8 space-y-5 scroll-mt-24">
+                    <h2 id="sec-edu-title" class="text-sm font-mono font-bold tracking-wider text-sky-400 uppercase flex items-center gap-2 border-b border-slate-800/90 pb-3">
+                        <i class="fa-solid fa-graduation-cap"></i> Riwayat Pendidikan
+                    </h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="stagger-item glass-card rounded-2xl p-6 space-y-5">
-                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                        <h3 class="text-sm font-bold font-mono text-cyan-400 flex items-center gap-2">
-                            <i class="fa-solid fa-video"></i> CREATIVE & MULTIMEDIA
-                        </h3>
-                        <span class="text-[10px] font-mono text-slate-500">DIGITAL CONTENT</span>
-                    </div>
+                    <div class="space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-slate-800/70">
+                            <div class="space-y-1">
+                                <h3 class="text-base font-bold text-white">Politeknik Elektronika Negeri Surabaya (PENS)</h3>
+                                <p id="edu-pens-dept" class="text-xs font-mono text-sky-400">Fokus Studi Teknik Informatika</p>
+                                <p id="edu-pens-desc" class="text-xs text-slate-400 pt-1 leading-relaxed">
+                                    Mempelajari arsitektur perangkat lunak, struktur data, pemrograman berorientasi objek, manajemen basis data, serta analisis pemecahan masalah teknis.
+                                </p>
+                            </div>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300 w-max shrink-0">
+                                2020 - 2024
+                            </span>
+                        </div>
 
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Video Cutting</span>
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Color Grading</span>
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Audio Syncing</span>
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">B-roll Production</span>
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Visual Branding</span>
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Creative Digital Asset Management</span>
-                    </div>
-
-                    <div class="pt-3 border-t border-slate-800/80">
-                        <p class="text-[11px] font-mono text-slate-400 mb-2">EDITING SOFTWARE & TOOLS:</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Adobe After Effects</span>
-                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Adobe Photoshop</span>
-                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">CapCut</span>
-                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Canva</span>
-                            <span class="skill-chip px-3 py-1 bg-purple-950/70 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-mono">Audacity</span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                            <div class="space-y-1">
+                                <h3 class="text-base font-bold text-white">SMK Negeri 1 Jenangan Ponorogo</h3>
+                                <p id="edu-smk-dept" class="text-xs font-mono text-sky-400">Jurusan Rekayasa Perangkat Lunak (RPL)</p>
+                                <p id="edu-smk-desc" class="text-xs text-slate-400 pt-1 leading-relaxed">
+                                    Mempelajari algoritma pemrograman, pengembangan aplikasi web & desktop, serta siklus hidup pengembangan perangkat lunak (SDLC).
+                                </p>
+                            </div>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300 w-max shrink-0">
+                                2016 - 2019
+                            </span>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <div class="stagger-item glass-card rounded-2xl p-6 space-y-5">
-                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                        <h3 class="text-sm font-bold font-mono text-cyan-400 flex items-center gap-2">
-                            <i class="fa-solid fa-code"></i> TECHNICAL & IT
-                        </h3>
-                        <span class="text-[10px] font-mono text-slate-500">SOFTWARE & DEV</span>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Software Engineering</span>
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">System Analysis</span>
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">Programming Logic</span>
-                        <span class="skill-chip px-3 py-1.5 bg-slate-900/90 text-slate-200 border border-slate-700/80 rounded-lg text-xs">IT Support</span>
-                    </div>
-
-                    <div class="pt-3 border-t border-slate-800/80">
-                        <p class="text-[11px] font-mono text-slate-400 mb-2">LANGUAGES & ENVIRONMENT:</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">HTML</span>
-                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">CSS</span>
-                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">JavaScript</span>
-                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">MySQL</span>
-                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Python</span>
-                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">C++</span>
-                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Android Studio</span>
-                            <span class="skill-chip px-3 py-1 bg-cyan-950/70 text-cyan-300 border border-cyan-700/60 rounded-lg text-xs font-mono">Visual Studio Code</span>
-                        </div>
-                    </div>
-                </div>
             </div>
-        </section>
-
-        <section id="tab-pengalaman" class="tab-content space-y-6 my-auto py-6">
-            <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
-                <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
-                    <i class="fa-solid fa-briefcase"></i>
-                </div>
-                <div>
-                    <h2 id="txt-exp-title" class="text-2xl font-bold font-mono text-white tracking-wide">PENGALAMAN & PROYEK INDEPENDEN</h2>
-                    <p class="text-xs font-mono text-slate-400">Work Experience & Self-Employed Projects</p>
-                </div>
-            </div>
-
-            <div class="stagger-item glass-card rounded-2xl p-6 sm:p-8 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
-                    <div>
-                        <h3 class="text-xl font-bold text-white">Content Creator & Video Editor</h3>
-                        <p class="text-xs font-mono text-cyan-400">Self-Employed / Creative Projects</p>
-                    </div>
-                    <span id="txt-exp-date" class="px-3 py-1.5 rounded-lg bg-cyan-950/80 border border-cyan-800 text-cyan-300 font-mono text-xs w-max">
-                        2024 - Sekarang
-                    </span>
-                </div>
-
-                <ul class="space-y-3 text-sm text-slate-200 leading-relaxed pt-2">
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
-                        <span id="txt-exp-b1">Mengelola, memproduksi, dan mengeksekusi proses penyuntingan konten visual digital secara berkala untuk mengoptimalkan keterlibatan penonton.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
-                        <span id="txt-exp-b2">Menerapkan teknik penyuntingan yang dinamis untuk menghasilkan produk multimedia berkualitas tinggi sesuai kebutuhan platform digital.</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="stagger-item glass-card rounded-2xl p-6 sm:p-8 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
-                    <div>
-                        <h3 class="text-xl font-bold text-white">IT Support & Web Developer</h3>
-                        <p id="txt-iain-sub" class="text-xs font-mono text-cyan-400">IAIN Ponorogo (Program Magang 3 Bulan | PKL)</p>
-                    </div>
-                    <span id="txt-iain-date" class="px-3 py-1.5 rounded-lg bg-cyan-950/80 border border-cyan-800 text-cyan-300 font-mono text-xs w-max">
-                        Januari 2019 - Maret 2019
-                    </span>
-                </div>
-
-                <ul class="space-y-3 text-sm text-slate-200 leading-relaxed pt-2">
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
-                        <span id="txt-iain-b1">Membuat aplikasi surat-menyurat berbasis web untuk efisiensi administrasi.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
-                        <span id="txt-iain-b2">Melakukan troubleshooting hardware komputer, perbaikan jaringan Wi-Fi, dan penanganan mesin printer.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
-                        <span id="txt-iain-b3">Mengelola dan meng-update website resmi IAIN Ponorogo, termasuk penambahan tab dan halaman baru.</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="stagger-item glass-card rounded-2xl p-6 sm:p-8 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
-                    <div>
-                        <h3 class="text-xl font-bold text-white">Blockchain Specialist & Co-Founder</h3>
-                        <p class="text-xs font-mono text-cyan-400">4A Company</p>
-                    </div>
-                    <span class="px-3 py-1.5 rounded-lg bg-cyan-950/80 border border-cyan-800 text-cyan-300 font-mono text-xs w-max">
-                         2021 - 2024
-                    </span>
-                </div>
-
-                <ul class="space-y-3 text-sm text-slate-200 leading-relaxed pt-2">
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
-                        <span id="txt-bc-b1">Mengelola dan menguji infrastruktur node secara aktif pada jaringan Testnet dan Mainnet.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
-                        <span id="txt-bc-b2">Membangun dan mengembangkan proyek blockchain bersama 4 anggota tim inti lintas perguruan tinggi.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
-                        <span id="txt-bc-b3">Mengoordinasikan pengujian performa jaringan serta integrasi aset digital dalam ekosistem blockchain.</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="tab-pendidikan" class="tab-content space-y-6 my-auto py-6">
-            <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
-                <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <div>
-                    <h2 id="txt-edu-title" class="text-2xl font-bold font-mono text-white tracking-wide">RIWAYAT PENDIDIKAN</h2>
-                    <p class="text-xs font-mono text-slate-400">Academic Background & Educational Path</p>
-                </div>
-            </div>
-
-            <div class="space-y-6">
-                <div class="stagger-item glass-card rounded-2xl p-6 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-                        <div>
-                            <h3 class="text-lg font-bold text-white">Politeknik Elektronika Negeri Surabaya (PENS)</h3>
-                            <p id="txt-pens-dept" class="text-xs font-mono text-slate-400">Fokus Studi Teknik Informatika</p>
-                        </div>
-                        <span class="px-3 py-1 rounded-lg bg-purple-950/80 border border-purple-800 text-purple-300 font-mono text-xs w-max">
-                            2020 - 2024
-                        </span>
-                    </div>
-
-                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-angle-right text-purple-400 mt-1"></i>
-                            <span id="txt-pens-b1">Mempelajari arsitektur perangkat lunak, struktur data, pemrograman berorientasi objek, dan manajemen basis data.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-angle-right text-purple-400 mt-1"></i>
-                            <span id="txt-pens-b2">Mengembangkan pemikiran analitis dan pemecahan masalah teknis yang kompleks melalui berbagai proyek akademik.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="stagger-item glass-card rounded-2xl p-6 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-                        <div>
-                            <h3 class="text-lg font-bold text-white">SMK Negeri 1 Jenangan Ponorogo</h3>
-                            <p id="txt-smk-dept" class="text-xs font-mono text-slate-400">Jurusan Rekayasa Perangkat Lunak (RPL)</p>
-                        </div>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-xs w-max">
-                            2016 - 2019
-                        </span>
-                    </div>
-
-                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-angle-right text-cyan-400 mt-1"></i>
-                            <span id="txt-smk-b1">Mempelajari konsep dasar algoritma pemrograman, pengembangan aplikasi web & desktop, serta siklus hidup pengembangan perangkat lunak (SDLC).</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="tab-kontak" class="tab-content space-y-6 my-auto py-6">
-            <div class="stagger-item flex items-center gap-3 border-b border-slate-800 pb-4">
-                <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </div>
-                <div>
-                    <h2 id="txt-contact-title" class="text-2xl font-bold font-mono text-white tracking-wide">INFORMASI KONTAK</h2>
-                    <p id="txt-contact-sub" class="text-xs font-mono text-slate-400">Hubungi Saya Melalui Media Berikut</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="stagger-item glass-card p-6 rounded-2xl flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </div>
-                    <div>
-                        <p id="lbl-loc" class="text-slate-500 text-xs font-mono">LOKASI</p>
-                        <p class="text-white font-bold text-sm sm:text-base">Gresik, Indonesia</p>
-                    </div>
-                </div>
-
-                <a href="tel:+6281997354025" class="stagger-item glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-cyan-400 transition-all group">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl group-hover:bg-cyan-400 group-hover:text-black transition-all">
-                        <i class="fa-solid fa-phone"></i>
-                    </div>
-                    <div>
-                        <p id="lbl-phone" class="text-slate-500 text-xs font-mono">TELEPON / WA</p>
-                        <p class="text-white font-bold text-sm sm:text-base group-hover:text-cyan-400 transition-colors">+62 819-9735-4025</p>
-                    </div>
-                </a>
-
-                <a href="mailto:arimaulana18a@gmail.com" class="stagger-item glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-cyan-400 transition-all group">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl group-hover:bg-cyan-400 group-hover:text-black transition-all">
-                        <i class="fa-solid fa-envelope"></i>
-                    </div>
-                    <div class="overflow-hidden">
-                        <p class="text-slate-500 text-xs font-mono">EMAIL</p>
-                        <p class="text-white font-bold text-sm sm:text-base truncate group-hover:text-cyan-400 transition-colors">arimaulana18a@gmail.com</p>
-                    </div>
-                </a>
-
-                <a href="https://youtube.com/@mocharimaulana" target="_blank" rel="noopener noreferrer" class="stagger-item glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-red-500 transition-all group">
-                    <div class="w-12 h-12 rounded-xl bg-red-950/80 border border-red-500/40 flex items-center justify-center text-red-500 text-xl group-hover:bg-red-500 group-hover:text-white transition-all">
-                        <i class="fa-brands fa-youtube"></i>
-                    </div>
-                    <div>
-                        <p class="text-slate-500 text-xs font-mono">YOUTUBE</p>
-                        <p class="text-white font-bold text-sm sm:text-base group-hover:text-red-400 transition-colors">@mocharimaulana</p>
-                    </div>
-                </a>
-            </div>
-        </section>
-
+        </div>
     </main>
 
-    <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-full px-3">
-        <div class="bottom-dock-nav rounded-full px-3 py-2 flex items-center gap-1 sm:gap-2 text-xs font-mono">
-            <button onclick="switchTab('beranda')" class="dock-tab active-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-house"></i>
-                <span id="nav-beranda" class="hidden sm:inline">Beranda</span>
-            </button>
-            <button onclick="switchTab('ringkasan')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-user"></i>
-                <span id="nav-ringkasan" class="hidden sm:inline">Ringkasan</span>
-            </button>
-            <button onclick="switchTab('keahlian')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-sliders"></i>
-                <span id="nav-keahlian" class="hidden sm:inline">Keahlian</span>
-            </button>
-            <button onclick="switchTab('pengalaman')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-briefcase"></i>
-                <span id="nav-pengalaman" class="hidden sm:inline">Pengalaman</span>
-            </button>
-            <button onclick="switchTab('pendidikan')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-graduation-cap"></i>
-                <span id="nav-pendidikan" class="hidden sm:inline">Pendidikan</span>
-            </button>
-            <button onclick="switchTab('kontak')" class="dock-tab px-3 sm:px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-paper-plane"></i>
-                <span id="nav-kontak" class="hidden sm:inline">Kontak</span>
-            </button>
-        </div>
-    </nav>
-
-    <script>
-        const audioUrl = 'audio.mp3';
-        const bgAudio = new Audio(audioUrl);
-        bgAudio.loop = true;
-        bgAudio.volume = 0.45;
-
-        let audioStarted = false;
-
-        function startAudioLoop() {
-            if (!audioStarted) {
-                bgAudio.play().then(() => {
-                    audioStarted = true;
-                    document.getElementById('audio-status-text').innerText = 'BGM Playing';
-                    document.removeEventListener('click', startAudioLoop);
-                    document.removeEventListener('touchstart', startAudioLoop);
-                    document.removeEventListener('keydown', startAudioLoop);
-                }).catch(() => {});
-            }
-        }
-
-        bgAudio.addEventListener('pause', () => {
-            if (audioStarted) {
-                bgAudio.play().catch(() => {});
-            }
-        });
-
-        window.addEventListener('DOMContentLoaded', startAudioLoop);
-        document.addEventListener('click', startAudioLoop);
-        document.addEventListener('touchstart', startAudioLoop);
-        document.addEventListener('keydown', startAudioLoop);
-    </script>
-
-    <script>
-        let currentLang = 'ID';
-
-        const i18n = {
-            ID: {
-                badge: "TERBUKA UNTUK PELUANG",
-                welcome: "Selamat datang di portofolio",
-                homeDesc: "Menghubungkan solusi teknis IT dan media kreatif digital.",
-                btnContact: "HUBUNGI SAYA",
-                summaryTitle: "RINGKASAN PROFESIONAL",
-                summarySub: "Ringkasan Profil & Kompetensi",
-                summaryBody: "Profesional teknologi serbaguna dengan fondasi kuat dalam IT, lingkungan pengembangan web, dan produksi kreatif digital. Saya menggabungkan analisis sistem dan logika pemrograman dengan penyuntingan video berdampak tinggi, desain grafis, serta paska-produksi audio menggunakan Adobe After Effects, CapCut, Photoshop, Audacity, dan Canva.",
-                skillsTitle: "KEAHLIAN & TEKNOLOGI",
-                expTitle: "PENGALAMAN & PROYEK INDEPENDEN",
-                expDate: "2024 - Sekarang",
-                expB1: "Mengelola, memproduksi, dan mengeksekusi proses penyuntingan konten visual digital secara berkala untuk mengoptimalkan keterlibatan penonton.",
-                expB2: "Menerapkan teknik penyuntingan yang dinamis untuk menghasilkan produk multimedia berkualitas tinggi sesuai kebutuhan platform digital.",
-                iainSub: "IAIN Ponorogo (Program Magang 3 Bulan | PKL)",
-                iainDate: "Januari 2019 - Maret 2019",
-                iainB1: "Membuat aplikasi surat-menyurat berbasis web untuk efisiensi administrasi.",
-                iainB2: "Melakukan troubleshooting hardware komputer, perbaikan jaringan Wi-Fi, dan penanganan mesin printer.",
-                iainB3: "Mengelola dan meng-update website resmi IAIN Ponorogo, termasuk penambahan tab dan halaman baru.",
-                bcB1: "Mengelola dan menguji infrastruktur node secara aktif pada jaringan Testnet dan Mainnet.",
-                bcB2: "Membangun dan mengembangkan proyek blockchain bersama 4 anggota tim inti lintas perguruan tinggi.",
-                bcB3: "Mengoordinasikan pengujian performa jaringan serta integrasi aset digital dalam ekosistem blockchain.",
-                eduTitle: "RIWAYAT PENDIDIKAN",
-                pensDept: "Fokus Studi Teknik Informatika",
-                pensB1: "Mempelajari arsitektur perangkat lunak, struktur data, pemrograman berorientasi objek, dan manajemen basis data.",
-                pensB2: "Mengembangkan pemikiran analitis dan pemecahan masalah teknis yang kompleks melalui berbagai proyek akademik.",
-                smkDept: "Jurusan Rekayasa Perangkat Lunak (RPL)",
-                smkB1: "Mempelajari konsep dasar algoritma pemrograman, pengembangan aplikasi web & desktop, serta siklus hidup pengembangan perangkat lunak (SDLC).",
-                contactTitle: "INFORMASI KONTAK",
-                contactSub: "Hubungi Saya Melalui Media Berikut",
-                lblLoc: "LOKASI",
-                lblPhone: "TELEPON / WA",
-                navBeranda: "Beranda",
-                navRingkasan: "Ringkasan",
-                navKeahlian: "Keahlian",
-                navPengalaman: "Pengalaman",
-                navPendidikan: "Pendidikan",
-                navKontak: "Kontak"
-            },
-            EN: {
-                badge: "OPEN FOR OPPORTUNITIES",
-                welcome: "Welcome to portfolio",
-                homeDesc: "Connecting technical IT solutions and digital creative media.",
-                btnContact: "CONTACT ME",
-                summaryTitle: "PROFESSIONAL SUMMARY",
-                summarySub: "Profile & Competencies Summary",
-                summaryBody: "A versatile technology professional with a strong foundation in IT, web development environments, and digital creative production. I combine system analysis and programming logic with high-impact video editing, graphic design, and audio post-production using Adobe After Effects, CapCut, Photoshop, Audacity, and Canva.",
-                skillsTitle: "SKILLS & TECHNOLOGIES",
-                expTitle: "EXPERIENCE & INDEPENDENT PROJECTS",
-                expDate: "2024 - Present",
-                expB1: "Manage, produce, and execute the editing process for digital visual content on a regular basis to optimize audience engagement.",
-                expB2: "Apply dynamic editing techniques to deliver high-quality multimedia products tailored to digital platform requirements.",
-                iainSub: "IAIN Ponorogo (3-Month Internship Program | PKL)",
-                iainDate: "January 2019 - March 2019",
-                iainB1: "Developed a web-based correspondence application to improve administrative efficiency.",
-                iainB2: "Performed computer hardware troubleshooting, Wi-Fi network repairs, and printer maintenance.",
-                iainB3: "Managed and updated the official IAIN Ponorogo website, including adding new tabs and pages.",
-                bcB1: "Actively managed and tested node infrastructure on Testnet and Mainnet networks.",
-                bcB2: "Built and developed blockchain projects alongside 4 core inter-university team members.",
-                bcB3: "Coordinated network performance testing and digital asset integration within the blockchain ecosystem.",
-                eduTitle: "EDUCATIONAL BACKGROUND",
-                pensDept: "Focused Studies in Informatics Engineering",
-                pensB1: "Studied software architecture, data structures, object-oriented programming, and database management.",
-                pensB2: "Developed analytical thinking and complex technical problem-solving skills through various academic projects.",
-                smkDept: "Major in Software Engineering",
-                smkB1: "Studied core concepts of programming algorithms, web & desktop application development, and the Software Development Life Cycle (SDLC).",
-                contactTitle: "CONTACT INFORMATION",
-                contactSub: "Reach Out to Me Through the Following Channels",
-                lblLoc: "LOCATION",
-                lblPhone: "PHONE / WA",
-                navBeranda: "Home",
-                navRingkasan: "Summary",
-                navKeahlian: "Skills",
-                navPengalaman: "Experience",
-                navPendidikan: "Education",
-                navKontak: "Contact"
-            }
-        };
-
-        let globeRotation = 0;
-
-        function toggleLanguage() {
-            const viewport = document.getElementById('main-viewport');
-            const globeIcon = document.getElementById('lang-globe-icon');
-
-            globeRotation += 180;
-            globeIcon.style.transform = `rotate(${globeRotation}deg)`;
-            viewport.classList.add('lang-switching');
-
-            setTimeout(() => {
-                currentLang = currentLang === 'ID' ? 'EN' : 'ID';
-                document.getElementById('lang-btn-label').innerText = currentLang === 'ID' ? 'ID | EN' : 'EN | ID';
-
-                const data = i18n[currentLang];
-                
-                document.getElementById('txt-badge').innerText = data.badge;
-                document.getElementById('txt-welcome').innerText = data.welcome;
-                document.getElementById('txt-home-desc').innerText = data.homeDesc;
-                document.getElementById('btn-contact-label').innerText = data.btnContact;
-                document.getElementById('txt-summary-title').innerText = data.summaryTitle;
-                document.getElementById('txt-summary-sub').innerText = data.summarySub;
-                document.getElementById('txt-summary-body').innerText = data.summaryBody;
-                document.getElementById('txt-skills-title').innerText = data.skillsTitle;
-                document.getElementById('txt-exp-title').innerText = data.expTitle;
-                if(document.getElementById('txt-exp-date')) document.getElementById('txt-exp-date').innerText = data.expDate;
-                if(document.getElementById('txt-exp-b1')) document.getElementById('txt-exp-b1').innerText = data.expB1;
-                if(document.getElementById('txt-exp-b2')) document.getElementById('txt-exp-b2').innerText = data.expB2;
-
-                if(document.getElementById('txt-iain-sub')) document.getElementById('txt-iain-sub').innerText = data.iainSub;
-                if(document.getElementById('txt-iain-date')) document.getElementById('txt-iain-date').innerText = data.iainDate;
-                if(document.getElementById('txt-iain-b1')) document.getElementById('txt-iain-b1').innerText = data.iainB1;
-                if(document.getElementById('txt-iain-b2')) document.getElementById('txt-iain-b2').innerText = data.iainB2;
-                if(document.getElementById('txt-iain-b3')) document.getElementById('txt-iain-b3').innerText = data.iainB3;
-
-                if(document.getElementById('txt-bc-b1')) document.getElementById('txt-bc-b1').innerText = data.bcB1;
-                if(document.getElementById('txt-bc-b2')) document.getElementById('txt-bc-b2').innerText = data.bcB2;
-                if(document.getElementById('txt-bc-b3')) document.getElementById('txt-bc-b3').innerText = data.bcB3;
-
-                document.getElementById('txt-edu-title').innerText = data.eduTitle;
-                document.getElementById('txt-pens-dept').innerText = data.pensDept;
-                document.getElementById('txt-pens-b1').innerText = data.pensB1;
-                document.getElementById('txt-pens-b2').innerText = data.pensB2;
-                document.getElementById('txt-smk-dept').innerText = data.smkDept;
-                document.getElementById('txt-smk-b1').innerText = data.smkB1;
-                document.getElementById('txt-contact-title').innerText = data.contactTitle;
-                document.getElementById('txt-contact-sub').innerText = data.contactSub;
-                document.getElementById('lbl-loc').innerText = data.lblLoc;
-                document.getElementById('lbl-phone').innerText = data.lblPhone;
-
-                document.getElementById('nav-beranda').innerText = data.navBeranda;
-                document.getElementById('nav-ringkasan').innerText = data.navRingkasan;
-                document.getElementById('nav-keahlian').innerText = data.navKeahlian;
-                document.getElementById('nav-pengalaman').innerText = data.navPengalaman;
-                document.getElementById('nav-pendidikan').innerText = data.navPendidikan;
-                document.getElementById('nav-kontak').innerText = data.navKontak;
-
-                viewport.classList.remove('lang-switching');
-            }, 180);
-        }
-    </script>
-
-    <script>
-        let scene, camera, renderer;
-        let pointsMesh, linesMesh;
-        let particlesData = [];
-        let pulseBoost = 0;
-        
-        const particleCount = 120;
-        const maxConnectDistance = 16;
-
-        let mouseX = 0, mouseY = 0;
-        let targetX = 0, targetY = 0;
-
-        function initWebGLPlexus() {
-            const canvas = document.getElementById('webgl-canvas');
-
-            scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x050811, 0.015);
-
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
-            camera.position.z = 75;
-
-            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-            const positions = new Float32Array(particleCount * 3);
-
-            for (let i = 0; i < particleCount; i++) {
-                const x = (Math.random() - 0.5) * 140;
-                const y = (Math.random() - 0.5) * 140;
-                const z = (Math.random() - 0.5) * 140;
-
-                positions[i * 3] = x;
-                positions[i * 3 + 1] = y;
-                positions[i * 3 + 2] = z;
-
-                particlesData.push({
-                    velocity: new THREE.Vector3(
-                        (Math.random() - 0.5) * 0.1,
-                        (Math.random() - 0.5) * 0.1,
-                        (Math.random() - 0.5) * 0.1
-                    )
-                });
-            }
-
-            const pointsGeometry = new THREE.BufferGeometry();
-            pointsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
-
-            const pointsMaterial = new THREE.PointsMaterial({
-                color: 0x00f3ff,
-                size: 2.2,
-                transparent: true,
-                opacity: 0.9,
-                blending: THREE.AdditiveBlending
-            });
-
-            pointsMesh = new THREE.Points(pointsGeometry, pointsMaterial);
-            scene.add(pointsMesh);
-
-            const linesGeometry = new THREE.BufferGeometry();
-            const linesMaterial = new THREE.LineBasicMaterial({
-                color: 0x9d4edd,
-                transparent: true,
-                opacity: 0.45,
-                blending: THREE.AdditiveBlending
-            });
-
-            linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
-            scene.add(linesMesh);
-
-            window.addEventListener('resize', onWindowResize);
-            document.addEventListener('mousemove', onMouseMove);
-        }
-
-        function onMouseMove(event) {
-            mouseX = (event.clientX - window.innerWidth / 2) * 0.04;
-            mouseY = (event.clientY - window.innerHeight / 2) * 0.04;
-        }
-
-        function onWindowResize() {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-
-        function animateWebGL() {
-            requestAnimationFrame(animateWebGL);
-
-            targetX += (mouseX - targetX) * 0.05;
-            targetY += (mouseY - targetY) * 0.05;
-
-            camera.position.x = targetX;
-            camera.position.y = -targetY;
-            camera.lookAt(scene.position);
-
-            const rotSpeed = 0.0008 + pulseBoost * 0.012;
-            pointsMesh.rotation.y += rotSpeed;
-            linesMesh.rotation.y += rotSpeed;
-            pulseBoost *= 0.92;
-
-            const speedMultiplier = 1 + pulseBoost * 6;
-            const posAttr = pointsMesh.geometry.attributes.position;
-            const positions = posAttr.array;
-            const linePositions = [];
-
-            for (let i = 0; i < particleCount; i++) {
-                positions[i * 3] += particlesData[i].velocity.x * speedMultiplier;
-                positions[i * 3 + 1] += particlesData[i].velocity.y * speedMultiplier;
-                positions[i * 3 + 2] += particlesData[i].velocity.z * speedMultiplier;
-
-                if (Math.abs(positions[i * 3]) > 70) particlesData[i].velocity.x *= -1;
-                if (Math.abs(positions[i * 3 + 1]) > 70) particlesData[i].velocity.y *= -1;
-                if (Math.abs(positions[i * 3 + 2]) > 70) particlesData[i].velocity.z *= -1;
-
-                for (let j = i + 1; j < particleCount; j++) {
-                    const dx = positions[i * 3] - positions[j * 3];
-                    const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
-                    const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
-                    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-                    if (dist < maxConnectDistance) {
-                        linePositions.push(
-                            positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2],
-                            positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]
-                        );
-                    }
-                }
-            }
-
-            posAttr.needsUpdate = true;
-
-            linesMesh.geometry.dispose();
-            linesMesh.geometry = new THREE.BufferGeometry();
-            linesMesh.geometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-
-            renderer.render(scene, camera);
-        }
-
-        let isTransitioning = false;
-
-        function switchTab(tabId) {
-            const targetContent = document.getElementById(`tab-${tabId}`);
-            const currentContent = document.querySelector('.tab-content.active-content');
-
-            if (!targetContent || targetContent === currentContent || isTransitioning) return;
-
-            isTransitioning = true;
-            pulseBoost = 1;
-
-            const tabs = document.querySelectorAll('.dock-tab');
-            tabs.forEach(tab => {
-                tab.classList.remove('active-tab');
-                if (tab.getAttribute('onclick').includes(tabId)) {
-                    tab.classList.add('active-tab');
-                }
-            });
-
-            if (currentContent) {
-                currentContent.classList.remove('active-content');
-                currentContent.classList.add('leaving-content');
-
-                setTimeout(() => {
-                    currentContent.classList.remove('leaving-content');
-                    targetContent.classList.add('active-content');
-                    isTransitioning = false;
-                }, 220);
-            } else {
-                targetContent.classList.add('active-content');
-                isTransitioning = false;
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        window.onload = function() {
-            initWebGLPlexus();
-            animateWebGL();
-        };
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
