@@ -1,4 +1,3 @@
-
 (function initRealisticIdCard() {
     const card = document.getElementById('real-id-card');
     const strapLeft = document.getElementById('strap-left');
@@ -301,6 +300,4 @@ function toggleLanguage() {
     document.getElementById('edu-smk-dept').innerText = d.smkDept;
     document.getElementById('edu-smk-desc').innerText = d.smkDesc;
 }
-```[cite: 1]
 
-Pastikan ketiga file tersebut (`index.html`, `style.css`, dan `script.js`) disimpan dalam satu folder yang sama agar terhubung dengan benar.
