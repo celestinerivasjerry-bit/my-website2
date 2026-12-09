@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #070b14;
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(234, 179, 8, 0.06) 0%, transparent 45%);
+}
+
+/* ==========================================
+   REALISTIC PHYSICAL PVC ID CARD & LANYARD
+   ========================================== */
+.lanyard-stage {
+    perspective: 1400px;
+    position: relative;
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto;
+    padding-top: 72px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#lanyard-rig {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 105px;
+    pointer-events: none;
+    z-index: 30;
+    overflow: visible;
+}
+
+#real-id-card {
+    position: relative;
+    width: 100%;
+    border-radius: 18px;
+    background: linear-gradient(155deg, #131b2e 0%, #0b101d 55%, #080c16 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 28px 55px -12px rgba(0, 0, 0, 0.85),
+        0 12px 24px -8px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.7);
+    transform-style: preserve-3d;
+    transform-origin: 50% -34px;
+    cursor: grab;
+    touch-action: none;
+    will-change: transform;
+    overflow: hidden;
+}
+
+#real-id-card:active {
+    cursor: grabbing;
+    box-shadow:
+        0 36px 65px -12px rgba(0, 0, 0, 0.92),
+        0 0 28px rgba(56, 189, 248, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.pvc-specular-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.04) 38%,
+        rgba(255, 255, 255, 0.14) 48%,
+        rgba(56, 189, 248, 0.08) 54%,
+        transparent 72%
+    );
+    background-size: 220% 220%;
+    background-position: var(--sheen-x, 50%) var(--sheen-y, 50%);
+    pointer-events: none;
+    z-index: 20;
+}
+
+.pvc-texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background-image: radial-gradient(#ffffff 0.75px, transparent 0.75px);
+    background-size: 6px 6px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.holo-seal {
+    background: conic-gradient(
+        from var(--holo-angle, 45deg),
+        #38bdf8,
+        #a855f7,
+        #facc15,
+        #34d399,
+        #38bdf8
+    );
+    opacity: 0.85;
+}
+
+/* ==========================================
+   MODERN CV DOCUMENT CARDS & TIMELINE
+   ========================================== */
+.cv-section-card {
+    background: rgba(13, 19, 34, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cv-section-card:hover {
+    border-color: rgba(56, 189, 248, 0.32);
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 1.5px solid rgba(56, 189, 248, 0.25);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -5.5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: #0ea5e9;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+
+.timeline-item.current-role::before {
+    background: #facc15;
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2);
+}
+
+.nav-pill.active {
+    background: rgba(250, 204, 21, 0.12);
+    color: #fde047;
+    box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.35);
+}
+
+/* Mode Cetak / Export PDF Bersih */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .cv-section-card, #real-id-card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+    }
+    .text-white, .text-slate-200, .text-slate-300 {
+        color: #0f172a !important;
+    }
+    .text-slate-400 {
+        color: #475569 !important;
+    }
+}
